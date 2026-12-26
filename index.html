@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <!-- Custom Css -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>AdminPanel</span>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-link active" data-target="overviewSection">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </button>
+                <button class="nav-link" data-target="productsSection">
+                    <i class="fa-solid fa-box-open"></i> Api Product
+                </button>
+                <button class="nav-link" data-target="ordersSection">
+                    <i class="fa-solid fa-cart-shopping"></i> Orders CRUD
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="authActionBtn" class="auth-btn">
+                    <i class="fa-solid fa-user-shield"></i> Admin: Riya
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Right Content Area -->
+        <main class="main-content">
+            <header class="top-navbar">
+                <div class="header-left">
+                    <h1 id="pageTitle">Dashboard Overview</h1>
+                    <p id="liveClock" class="clock-text">Loading time...</p>
+                </div>
+
+                <div class="header-right">
+                    <button id="themeToggleBtn" class="theme-btn" title="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i> Dark Mode
+                    </button>
+                </div>
+            </header>
+
+            <!-- SECTION 1: Dashboard Overview & Analytics Cards -->
+            <section id="overviewSection" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-boxes-stacked"></i></div>
+                        <div class="stat-info">
+                            <span>API Product</span>
+                            <h3 id="statApiProduct">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-bag-shopping"></i></div>
+                        <div class="stat-info">
+                            <span>Custom Orders</span>
+                            <h3 id="statTotalOrders">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon amber"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                        <div class="stat-info">
+                            <span>Total Revenue</span>
+                            <h3 id="statTotalRevenue">₹0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fa-solid fa-star"></i></div>
+                        <div class="stat-info">
+                            <span>Avg API Rating</span>
+                            <h3 id="statAvgRating">₹0</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="welcome-banner">
+                    <h2>Welcome back, Riya! 👋</h2>
+                    <p>
+                        This dashboard combines DOM Manipulation, LocalStorage CRUD, Fetch API Pagination, and Closures in one clean workspace.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- SECTION 2: API Products Catelog (will connect Dummy JSON ) -->
+            <section id="productsSection" class="content-section">
+                <div class="section-box">
+                    <div class="toolbar">
+                        <h2>Live API Products Catelog</h2>
+                        <div class="controls">
+                            <input type="text" id="apiSearchInput" placeholder="Search Products...">
+                            <select id="apiSortSelect">
+                                <option value="">Sort by Price</option>
+                                <option value="asc">Price: Low to High</option>
+                                <option value="desc">Price: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Loading & Error state -->
+                    <p id="apiStatusMsg" class="status-text"></p>
+
+                    <!-- Product Table -->
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Thumbnail</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Rating</th>
+                                </tr>
+                            </thead>
+                            <tbody id="apiProductBody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination Controls -->
+                    <div class="pagination-bar">
+                        <span id="pageInfo">Page 1</span>
+                        <div class="page-btns">
+                            <button id="prevPageBtn" class="page-btn" disabled>Previous</button>
+                            <button id="nextPageBtn" class="page-btn">Next</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 3: Orders CRUD (Will connect localstorage CRUD) -->
+            <section id="ordersSection" class="content-section">
+                <div class="crud-grid">
+                    <div class="section-box">
+                        <h2 id="orderFormTitle">Add New Order</h2>
+                        <form id="orderForm" class="crud-form">
+                            <input type="hidden" id="editOrderId">
+
+                            <div class="form-group">
+                                <label>Customer Name</label>
+                                <input type="text" id="customerName" placeholder="e.g Dharmi Sutariya" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Product Name</label>
+                                <input type="text" id="productName" placeholder="e.g Wireless Mouse" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Amount (₹)</label>
+                                <input type="number" id="orderAmount" placeholder="e.g 1499" min="1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Order Status</label>
+                                <select id="orderStatus">
+                                    <option value="Completed">Completed</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+
+                            <div class="form-btns">
+                                <button type="submit" id="orderSubmitBtn" class="page-btn">Save Order</button>
+                                <button type="button" id="cancelOrderEditBtn" class="cancel-btn" style="display: none;">Cancel</button>
+                            </div> 
+                        </form>
+                    </div>
+
+                    <!-- Right: Saved Order Table -->
+                    <div class="section-box">
+                        <div class="toolbar">
+                            <h2>Order List</h2>
+                            <div class="controls">
+                                <input type="text" id="orderSearchInput" placeholder="Search customer Or Product...">
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Coustomer</th>
+                                        <th>Product</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ordersTableBody"></tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+                </div>
+        
+            </section>
+
+        </main>
+    </div>
+
+    <script src="./js/script.js"></script>
+
+</body>
+</html>
